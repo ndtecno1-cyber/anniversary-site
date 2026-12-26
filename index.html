@@ -166,8 +166,6 @@
         margin-bottom: 20px;
     }
     #videoBlock .btn { margin-bottom: 20px; }
-
-    /* Стили для страницы ассоциации */
     .assoc-title-card {
         background: #FFFFF0;
         padding: 30px 24px;
@@ -209,8 +207,6 @@
         object-fit: contain;
         border-radius: 14px;
     }
-
-    /* ===== РУКОПИСНОЕ ПИСЬМО ===== */
     .next-letter-btn { margin-top: 18px; }
     .letter-paper {
         background-color: #fdfdf4;
@@ -248,7 +244,6 @@
 </head>
 <body>
 
-    <!-- Главный экран -->
     <div id="mainScreen">
         <div class="card big fade-in" id="dateCard">
             <div style="font-size: 32px; font-weight: bold;">28.12.2025</div>
@@ -270,11 +265,9 @@
         <div id="letterBlock" class="hidden"></div>
     </div>
 
-    <!-- Экран ассоциации -->
     <div id="assocScreen" class="hidden"></div>
 
 <script>
-    // ===== ДАННЫЕ =====
     const questions = [
         "Ты знал что я тебя люблю?",
         "Ты мое солнышко?",
@@ -357,7 +350,6 @@
         }
     };
 
-    // ===== ПЕРЕМЕННЫЕ =====
     let currentQuestion = 0;
     const quizContainer = document.getElementById('quizContainer');
     const heartEmojis = ['❤️','💖','💕','💗','💓','💘','🩷','❣️'];
@@ -372,7 +364,6 @@
     `;
     document.head.appendChild(styleSheet);
 
-    // ===== СЕРДЕЧКИ =====
     function spawnHeart(x, y) {
         const heart = document.createElement('div');
         heart.className = 'heart';
@@ -423,7 +414,6 @@
         }
     }
 
-    // ===== ГОДОВЩИНА =====
     const anniversaryCard = document.getElementById('anniversaryCard');
     const anniversaryText = document.getElementById('anniversaryText');
     const tapHint = document.getElementById('tapHint');
@@ -447,7 +437,6 @@
         }, 500);
     }
 
-    // ===== ВОПРОСЫ =====
     function showQuestion(index) {
         quizContainer.innerHTML = '';
         const qCard = document.createElement('div');
@@ -500,7 +489,6 @@
         finalBlock.classList.remove('hidden');
     }
 
-    // ===== ВИДЕО И СПИСОК АССОЦИАЦИЙ =====
     function showVideo() {
         document.getElementById('finalBlock').classList.add('hidden');
         const videoBlock = document.getElementById('videoBlock');
@@ -556,7 +544,6 @@
         videoBlock.classList.remove('hidden');
     }
 
-    // ===== ПЕРЕХОД НА СТРАНИЦУ АССОЦИАЦИИ (ВНУТРИ ОДНОГО ФАЙЛА) =====
     function openAssoc(key) {
         const item = assocData[key];
         if (!item) return;
@@ -604,7 +591,6 @@
         assocScreen.appendChild(gallery);
     }
 
-    // ===== ВОЗВРАТ К СПИСКУ АССОЦИАЦИЙ =====
     function showAssocList() {
         const mainScreen = document.getElementById('mainScreen');
         const assocScreen = document.getElementById('assocScreen');
@@ -655,7 +641,6 @@
         window.scrollTo(0, 0);
     }
 
-    // ===== НОВОЕ: РУКОПИСНОЕ ПИСЬМО =====
     const letterText = `Я очень долго думала что писать, поэтому решила просто немного вспомнить прошлое. 2025 год был тем годом который я никогда не забуду, как сидела за новгодним столом и под бой курантов загадывала многое: здоровье, счастье, много денег, и конечно найти наконец-то того принца, о котором я мечтала, тщательно описывала, потом гадала на Рождество. Казалось бы какая-то фигня суеверная, я тогда даже посмеялась когда выпало твоё имя. "Да нет у меня знакомых Андреев, короче бред это всё" Как я тогда ошибалась. Пережила я многое за тот год: боль, слезы, истерики, попытки выбраться из этого омута в котором застряла, выхода как будто бы не было, как только был проблеск его перекрывали насущные проблемы: пересдачи, конфликты с ЮА, отсутствие мотивации. Решающим момент тогда стал август, когда я уже не хотела ничего, просто чтоюы всё отстали и оставили меня в покое. Но я выбралась, да в итоге тревожности, успокоительные 2 месяца и простуда 2 раза (все болезни от нервов). Но на душе всё равно был хаос, как будто чего-то в жизни не хватало, как будто что-то потеряла и найти не могла. И вот под конец года.... никогда не забуду это заветное сообщение "Привет, есть новогоднее настроение? " Да, я запомнила то с чего и начался тот период в моей жизни, когда я наконец-то почувствовала себя счастливой. Ты вытащил меня из этого омута из котрого мне казалось выхода нет и я тебе очень благодарна за это. Завтра уже встретимся, две недели прошли так быстро, удивительно как за такое короткое время возможно влюбиться в человека, может это и правда судьба. Я верю что через год, после огромного колличества сообщений с признанием в любви, мы обязательно распечатаем эти письма и прочтем друг другу. Да, может письмо получилось не очень чувственное, длинное, но я сказала всё что было у меня на душе.`;
 
     function wireLetterButton(container) {
@@ -750,7 +735,6 @@
         window.scrollTo(0, 0);
     }
 
-    // ===== СТАРТ =====
     document.getElementById('startBtn').addEventListener('click', () => {
         document.getElementById('startBtn').classList.add('hidden');
         hideTopBlocks();
