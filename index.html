@@ -210,7 +210,7 @@
         border-radius: 14px;
     }
 
-    /* ===== НОВЫЕ СТИЛИ: рукописное письмо ===== */
+    /* ===== РУКОПИСНОЕ ПИСЬМО ===== */
     .next-letter-btn { margin-top: 18px; }
     .letter-paper {
         background-color: #fdfdf4;
@@ -225,7 +225,7 @@
         position: relative;
     }
     .letter-text {
-        font-family: 'Caveat', cursive;
+        font-family: 'Caveat', 'Segoe Script', cursive;
         font-size: 28px;
         line-height: 32px;
         color: #24418f;
@@ -561,7 +561,6 @@
         const item = assocData[key];
         if (!item) return;
 
-        // Скрываем главный экран, показываем экран ассоциации
         const mainScreen = document.getElementById('mainScreen');
         const assocScreen = document.getElementById('assocScreen');
 
@@ -570,28 +569,24 @@
         assocScreen.innerHTML = '';
         window.scrollTo(0, 0);
 
-        // Кнопка «Назад» — сверху
         const backBtn = document.createElement('button');
         backBtn.className = 'btn fade-in';
         backBtn.textContent = '← Назад';
         backBtn.addEventListener('click', showAssocList);
         assocScreen.appendChild(backBtn);
 
-        // Заголовок
         const title = document.createElement('div');
         title.className = 'assoc-title-card fade-in';
         title.style.animationDelay = '0.1s';
         title.textContent = item.title;
         assocScreen.appendChild(title);
 
-        // Текст
         const text = document.createElement('div');
         text.className = 'assoc-text-card fade-in';
         text.style.animationDelay = '0.2s';
         text.textContent = item.text;
         assocScreen.appendChild(text);
 
-        // Галерея картинок в произвольном порядке
         const gallery = document.createElement('div');
         gallery.className = 'assoc-gallery';
         const shuffled = [...item.images].sort(() => Math.random() - 0.5);
@@ -617,7 +612,6 @@
         assocScreen.classList.add('hidden');
         mainScreen.classList.remove('hidden');
 
-        // Скрываем всё лишнее, оставляем только список ассоциаций
         document.getElementById('dateCard').classList.add('hidden');
         document.getElementById('anniversaryCard').classList.add('hidden');
         document.getElementById('startBtn').classList.add('hidden');
